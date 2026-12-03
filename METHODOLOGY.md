@@ -1,19 +1,32 @@
 # Metodologie
 
-`archdex` este un registru construit **manual, articol cu articol**, din [categoria Arhitectură a revistei igloo.ro](https://igloo.ro/category/arhitectura/) (171 de pagini, ~9 articole/pagină, ordonate cronologic invers), cu verificarea directă a dreptului de semnătură în [Tabloul Teritorial București al OAR](https://www.oar-bucuresti.ro/tabloul/).
+`archdex` este un registru construit **manual**, din două surse:
 
-Toate datele sunt în `index.html`, în array-ul JavaScript `DATA`.
+1. [categoria Arhitectură a revistei igloo.ro](https://igloo.ro/category/arhitectura/) (171 de pagini, ~9 articole/pagină, ordonate cronologic invers) — sursa inițială, articol cu articol.
+2. [Bienala Națională de Arhitectură](https://www.uar-bna.ro/) (uar-bna.ro) — casetele tehnice ale proiectelor înscrise la BNA, ediție cu ediție, secțiune cu secțiune.
+
+Ambele surse sunt completate cu verificarea directă a dreptului de semnătură în [Tabloul Teritorial București al OAR](https://www.oar-bucuresti.ro/tabloul/).
+
+Toate datele sunt în `index.html`, în array-ul JavaScript `DATA`. Firmele **colaboratoare** (structură, instalații, electrice, execuție, peisagistică — NU birouri de arhitectură) întâlnite în casetele BNA sunt într-un fișier separat, [`COLLABORATOR-FIRMS.md`](COLLABORATOR-FIRMS.md).
 
 ## Stadiu curent
 
+**Sursa igloo.ro:**
 - **Pagini parcurse:** 1–100 din 171 (la nivel de titlu, integral).
 - **~290 de articole** deschise integral pentru extragerea creditelor de arhitectură.
-- **121 studiouri** în registru: 114 românești + 7 internaționale.
-- Verificare OAR București făcută pe literele: A, B, C, D, G, K, L, M, N, P, R, S, Ș, W, Z.
 - Rundă nouă începe cu **pagina 101**.
 - **Notă:** sub ~pagina 90 (arhivă igloo 2014–2016), majoritatea articolelor NU publică creditele de arhitectură (doar text + fotograf), deci randamentul de studiouri noi scade brusc. Multe proiecte notabile rămân neatribuibile (ex. Casa Alexandrina, Rasova, Château Jidvei, Conacul Manasia).
 
-## Pași, pentru fiecare pagină de categorie
+**Sursa uar-bna.ro:**
+- **Ediția 2025**, secțiunea **1 — Locuințe individuale**: primele **45 din 55** de proiecte parcurse.
+- Edițiile 2023, 2021, 2018, 2016, 2014, 2012 și restul secțiunilor din 2025 (Locuințe colective, Birouri, Restaurare, Interior, Spațiu public etc.) — **neparcurse încă**.
+- Secțiuni excluse deliberat din extracția de studiouri (nu documentează birouri cu proiecte construite): Diplome, Arhitectura studenților, Publicații de arhitectură, Fotografia de arhitectură, Filmul de arhitectură.
+- Rundă nouă începe cu proiectul **46 din secțiunea 1, ediția 2025** (`uar-bna.ro/2025/proiecte/`).
+
+**Total:** **140 studiouri** în registru: 133 românești + 7 internaționale.
+Verificare OAR București făcută pe literele: A, B, C, D, F, G, K, L, M, N, P, R, S, Ș, T, U, V, W, Z.
+
+## Pași, pentru fiecare pagină de categorie (igloo.ro)
 
 1. Se citesc titlurile celor ~9 articole. Se marchează drept „probabil românesc" cele cu oraș/județ românesc în titlu **sau** fără nicio țară menționată explicit; drept „internațional, skip" cele cu țară/oraș străin clar în titlu.
 2. Se deschid **doar** candidatele românești. Se caută caseta tehnică de la finalul articolului (începe de obicei cu `PROIECT:` sau `ARHITECTURĂ:`) — de acolo: numele studioului, arhitecții nominal, amplasamentul, tipul de proiect, colaboratorii, anul finalizării, premiile.
@@ -22,6 +35,15 @@ Toate datele sunt în `index.html`, în array-ul JavaScript `DATA`.
 5. Studio nou → obiect nou în `DATA`, cu structura exactă a obiectelor existente.
 6. Studio deja existent cu un proiect nou → proiectul se adaugă în `notable[]` al intrării existente. Nu se dublează intrarea.
 7. Se actualizează `renderStats()` și numărul de pagini din acest fișier.
+
+## Pași, pentru fiecare secțiune BNA (uar-bna.ro)
+
+1. Se listează toate proiectele secțiunii (`uar-bna.ro/{an}/proiecte/{s}/`), apoi se deschide fiecare proiect (`uar-bna.ro/{an}/proiecte/{id}/`).
+2. Din caseta tehnică: numele firmei de arhitectură (dacă există) + arhitecții nominal + locația + **toți colaboratorii pe rol** (structură, MEP/instalații, electrice, execuție, peisagistică).
+3. **Dedup înainte de a adăuga**: se verifică dacă arhitecții/firma se potrivesc cu o intrare deja existentă în `DATA` (nume de arhitect care se repetă, locație + tip de proiect similar). Dacă da → proiectul se adaugă în `notable[]` al intrării existente, cu mențiunea „Bienala Națională de Arhitectură {an} (secțiunea {nume})"; arhitecții noi din echipă se adaugă la `architects[]`. Dacă firma pare aceeași dar nu e explicit numită la fel (ex. echipă de nume identice pe proiecte „neatribuite" ca Casa Dos Galgos / CUMULUS) → se adaugă cu notă explicită de incertitudine, nu se creează intrare dublă fără avertisment.
+4. Dacă nu există nicio potrivire → studio nou (sau, dacă nu e dat nume de firmă, intrare pe numele arhitectului principal).
+5. Verificare OAR ca mai sus. Pentru proiecte din afara Bucureștiului/Ilfovului, verificarea pe tabloul București se omite (notă „probabil altă filială județeană").
+6. **Colaboratorii** (structură/instalații/electrice/execuție/peisagistică) — niciodată în `DATA`; se adaugă în `COLLABORATOR-FIRMS.md`, grupați pe rol, cu link către proiectul sursă.
 
 ## Reguli de calitate
 
@@ -56,12 +78,13 @@ Interviuri / profiluri / eseuri fără proiect construit cu adresă:
 
 ## Cum se extinde
 
-- Rundă nouă începând cu **pagina 101 din 171**.
-- Fiecare studio nou = obiect în `DATA` din `index.html`.
+- igloo.ro: rundă nouă începând cu **pagina 101 din 171**.
+- uar-bna.ro: rundă nouă începând cu **proiectul 46 din secțiunea 1, ediția 2025** (`uar-bna.ro/2025/proiecte/`), apoi restul secțiunilor ediției 2025, apoi edițiile 2023 → 2012.
+- Fiecare studio nou = obiect în `DATA` din `index.html`. Fiecare firmă colaboratoare nouă = rând în `COLLABORATOR-FIRMS.md`.
 - Verificarea OAR se face pe tablourile teritoriale publice (București sau alte filiale județene).
 
 ## Surse
 
-Compilat din igloo.ro (articolele sunt citate în fiecare fișă) · oar-bucuresti.ro/tabloul · termene.ro / listafirme.eu · anuala.ro · site-urile proprii ale studiourilor.
+Compilat din igloo.ro (articolele sunt citate în fiecare fișă) · uar-bna.ro (casetele tehnice ale proiectelor BNA) · oar-bucuresti.ro/tabloul · termene.ro / listafirme.eu · anuala.ro · site-urile proprii ale studiourilor.
 
 **Document de cercetare personală — nu constituie recomandare profesională sau juridică.**

@@ -1,6 +1,6 @@
 # archdex
 
-A hand-built registry of Romanian architecture studios and architects, compiled article by article from the [Architecture section of igloo.ro](https://igloo.ro/category/arhitectura/), with signature-right ("drept de semnătură") checks against the [OAR Bucharest register](https://www.oar-bucuresti.ro/tabloul/).
+A hand-built registry of Romanian architecture studios and architects, compiled article by article from the [Architecture section of igloo.ro](https://igloo.ro/category/arhitectura/) and project by project from the [National Architecture Biennial](https://www.uar-bna.ro/) (uar-bna.ro), with signature-right ("drept de semnătură") checks against the [OAR Bucharest register](https://www.oar-bucuresti.ro/tabloul/).
 
 **Live site:** https://danielbican.github.io/archdex/
 
@@ -10,6 +10,7 @@ The site is a single static file, `index.html` — all data lives in the `DATA` 
 
 - [`METHODOLOGY.md`](METHODOLOGY.md) — how entries are researched and verified, current progress, limitations, exclusions
 - [`RESEARCH-QUEUE.md`](RESEARCH-QUEUE.md) — studios noted but not yet researched
+- [`COLLABORATOR-FIRMS.md`](COLLABORATOR-FIRMS.md) — structural/MEP/electrical/landscape/contractor firms found in BNA project credit boxes (not architecture studios — kept separate from the registry)
 
 ## Updating
 
